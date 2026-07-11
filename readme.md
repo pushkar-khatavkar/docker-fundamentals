@@ -1,6 +1,12 @@
 # Docker Fundamentals Lab
 
-This hands-on lab introduces the fundamentals of Docker, including containers, images, environment variables, Dockerfiles, and Docker Compose.
+This lab introduces the basics of Docker, including containers, images, environment variables, Dockerfiles, and Docker Compose.
+
+## Prerequisites
+
+* Docker installed
+* Docker Compose plugin (`docker compose`)
+* Internet connection (to pull images)
 
 ---
 
@@ -8,7 +14,9 @@ This hands-on lab introduces the fundamentals of Docker, including containers, i
 
 Launch an Ubuntu container in interactive mode.
 
-> Type `exit` when you want to leave the container.
+> Exit the container by typing `exit`.
+
+Run:
 
 ```bash
 docker run -it ubuntu /bin/bash
@@ -18,38 +26,36 @@ docker run -it ubuntu /bin/bash
 
 # Step 2: Run an Nginx Container
 
-Run an Nginx web server in detached mode and expose it on port **8080**.
+Start an Nginx web server in detached mode.
+
+Run:
 
 ```bash
-docker run -d \
-  --name workshop-nginx \
-  -p 8080:80 \
-  nginx
+docker run -d --name workshop-nginx -p 8080:80 nginx
 ```
 
-Open your browser and visit:
-
-```
-http://localhost:8080
-```
-
-Verify the container is running:
+Verify the container:
 
 ```bash
 docker ps
 ```
 
+Open your browser:
+
+```
+http://localhost:8080
+```
+
+You should see the **Welcome to nginx!** page.
+
 ---
 
-# Step 3: Pass Environment Variables
+# Step 3: Environment Variables
 
-Pass an environment variable into a container and print its value.
+Run a container with an environment variable.
 
 ```bash
-docker run \
-  -e WORKSHOP_TOPIC="Docker Fundamentals" \
-  ubuntu \
-  printenv WORKSHOP_TOPIC
+docker run -e WORKSHOP_TOPIC="Docker Fundamentals" ubuntu printenv WORKSHOP_TOPIC
 ```
 
 Expected Output:
@@ -60,25 +66,43 @@ Docker Fundamentals
 
 ---
 
-# Step 4: Build Your First Docker Image
+# Step 4: Create Your First Docker Image
 
 ## Create a Dockerfile
 
-```bash
-cat <<EOF > Dockerfile
-FROM node:18-alpine
+Create the file:
 
-CMD ["node", "-e", "console.log(\"Custom Node.js Image is running successfully!\")"]
-EOF
+```bash
+nano Dockerfile
 ```
 
-## Build the Image
+Paste the following content:
+
+```dockerfile
+FROM node:18-alpine
+
+CMD ["node", "-e", "console.log('Custom Node.js Image is running successfully!')"]
+```
+
+Save the file:
+
+* Press `Ctrl + O`
+* Press `Enter`
+* Press `Ctrl + X`
+
+### Verify the file
+
+```bash
+cat Dockerfile
+```
+
+### Build the image
 
 ```bash
 docker build -t workshop-node-app .
 ```
 
-## Run the Image
+### Run the image
 
 ```bash
 docker run --rm workshop-node-app
@@ -92,12 +116,19 @@ Custom Node.js Image is running successfully!
 
 ---
 
-# Step 5: Docker Compose with Multiple Services
+# Step 5: Docker Compose
 
-## Create a Compose File
+## Create the Compose file
+
+Create the file:
 
 ```bash
-cat <<EOF > docker-compose.yml
+nano docker-compose.yml
+```
+
+Paste the following:
+
+```yaml
 services:
   apache:
     image: httpd:2.4
@@ -107,79 +138,90 @@ services:
 
   nginx:
     image: nginx:alpine
-    container_name: workshop-nginx-compose
+    container_name: workshop-nginx
     ports:
       - "9090:80"
-EOF
 ```
 
-## Start Both Services
+Save the file:
+
+* Press `Ctrl + O`
+* Press `Enter`
+* Press `Ctrl + X`
+
+### Verify the file
+
+```bash
+cat docker-compose.yml
+```
+
+### Start the services
 
 ```bash
 docker compose up -d
 ```
 
-## Verify Running Services
+### Check the running services
 
 ```bash
 docker compose ps
 ```
 
-or
+Or:
 
 ```bash
 docker ps
 ```
 
-## View Logs
+### View logs
 
 ```bash
 docker compose logs
 ```
 
-## Access the Applications
+### Open the applications
 
-Apache (httpd):
+Apache (httpd)
 
 ```
 http://localhost:8081
 ```
 
-Nginx:
+Nginx
 
 ```
 http://localhost:9090
 ```
 
-## Stop and Remove the Services
+### Stop the services
 
 ```bash
 docker compose down
 ```
 
-> **Note:** If you're using an older Docker Compose installation, replace `docker compose` with `docker-compose`.
-
 ---
 
 # Step 6: Cleanup
 
-Stop and remove the Nginx container created in **Step 2**.
+Stop the container created in Step 2.
 
 ```bash
 docker stop workshop-nginx
 ```
 
+Remove the container.
+
 ```bash
 docker rm workshop-nginx
 ```
 
-Optionally, remove the custom image created in this lab.
+Remove the custom image.
 
 ```bash
 docker rmi workshop-node-app
 ```
 
-Remove any unused Docker resources.
+Remove unused Docker resources.
 
 ```bash
 docker system prune -f
@@ -187,4 +229,64 @@ docker system prune -f
 
 ---
 
-# Lab Summary
+# Useful Docker Commands
+
+List running containers:
+
+```bash
+docker ps
+```
+
+List all containers:
+
+```bash
+docker ps -a
+```
+
+List images:
+
+```bash
+docker images
+```
+
+View container logs:
+
+```bash
+docker logs workshop-nginx
+```
+
+Remove a container:
+
+```bash
+docker rm <container_name>
+```
+
+Remove an image:
+
+```bash
+docker rmi <image_name>
+```
+
+---
+
+# What You Learned
+
+By completing this lab, you learned how to:
+
+* Run Docker containers
+* Run containers in interactive mode
+* Run containers in detached mode
+* Publish container ports
+* Pass environment variables
+* Create a Dockerfile
+* Build custom Docker images
+* Run custom Docker images
+* Deploy multiple containers with Docker Compose
+* View container logs
+* Clean up Docker resources
+
+---
+
+## Congratulations!
+
+You have completed the **Docker Fundamentals Lab**.
