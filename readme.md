@@ -123,6 +123,10 @@ Custom Node.js Image is running successfully!
 Create the file:
 
 ```bash
+sudo docker rm -f $(sudo docker ps -aq) && sudo docker rmi -f $(sudo docker images -aq)
+```
+-
+```bash
 nano docker-compose.yml
 ```
 
